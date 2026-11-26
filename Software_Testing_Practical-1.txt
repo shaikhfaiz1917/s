@@ -1,0 +1,645 @@
+SOFTWARE TESTING - PRACTICAL LIST
+
+Practical 1: Software Testing Principles
+To apply software testing principles to analyse a software scenario and design appropriate testing strategies for quality assurance.
+
+Practical 2: Types of Software Testing
+Types of Software Testing.
+
+Practical 3: Flipkart Login Test Case
+Write the test case on Flipkart login module.
+
+Practical 4: Defect Life Cycle
+Defect Life Cycle.
+
+Practical 5: Software Defect Classification
+To classify software defects based on severity and priority.
+
+Practical 6: Types of Automation Testing
+Types of automation testing with examples.
+
+Practical 7: Launching OrangeHRM Using Selenium
+Launching OrangeHRM with Selenium WebDriver in Eclipse IDE.
+
+Practical 8: Automating OrangeHRM Login Page
+Automating OrangeHRM login page by using Selenium locators and WebDriver method.
+
+Practical 9: Automating Web Elements
+Automating interaction with web elements like dropdown, radio button and checkboxes using Selenium WebDriver in Java.
+
+Practical 10: Mouse Hover Action
+To demonstrate the use of the Selenium Actions class to perform mouse hover action on the Flipkart website.
+
+Practical 11: Automating Keyboard Actions
+To demonstrate how to automate keyboard actions such as sending, copying, pasting text using Selenium WebDriver Actions class to build robust test scripts.
+
+Practical 12: Drag-and-Drop Functionality
+To automate the drag-and-drop functionality on a web page using Selenium WebDriver Actions class.
+
+Practical 13: TestNG Overview
+TestNG Overview.
+
+Total: 13 Practicals
+Eclipse and Selenium setup page is placed before Practical 7.
+
+
+==================================================
+PRACTICAL 1
+Software Testing Principles
+==================================================
+
+Aim: To apply software testing principles to analyse a software scenario and design appropriate testing strategies for quality assurance.
+
+In simple words: Testing principles are rules that help us test smartly, not blindly.
+
+Theory
+- 7 principles: Presence of defects, Exhaustive testing impossible, Early testing, Defect clustering, Pesticide paradox, Context dependent, Absence-of-errors fallacy.
+
+Remember: Early testing saves money | Defects cluster | Testing cannot prove no bugs
+
+Algorithm
+1. Start. Take a scenario: Online shopping app.
+2. List the 7 principles.
+3. Apply each principle to the scenario.
+4. Write the testing strategy. Stop.
+
+Scenario: Online Shopping App
+
+Principle | How we apply it
+1. Testing shows presence of defects | Run tests to find bugs. Passing tests do not prove the app is bug free.
+2. Exhaustive testing is impossible | Cannot test every product and payment combination. Pick important ones.
+3. Early testing | Review requirements and test login, cart and payment from the start.
+4. Defect clustering | Most bugs are in payment and checkout. Test these modules more.
+5. Pesticide paradox | Same tests stop finding bugs. Update the test cases regularly.
+6. Testing is context dependent | Shopping app needs security and performance tests. A game needs other tests.
+7. Absence-of-errors fallacy | A bug free app is useless if users cannot find what they want.
+
+Testing Strategy
+- Unit test each module, then integration test login, cart and payment.
+- Regression test after every bug fix.
+- Performance test for sale days.
+- Security test for payment and user data.
+
+Flow to Remember
+Take scenario > List 7 principles > Apply each one > Write strategy
+
+
+==================================================
+PRACTICAL 2
+Types of Software Testing
+==================================================
+
+Aim: Types of Software Testing.
+
+In simple words: Checking software in different ways, like checking a bike: brakes (unit), full ride (system).
+
+Theory
+- Testing = checking that software works as expected. It has many types, by level, by method and by purpose.
+
+Remember: Level: Unit, Integration, System, Acceptance | Method: Black, White | Purpose: Regression, Smoke
+
+Algorithm
+1. Start. Group testing by level, method and purpose.
+2. Write the meaning of each type.
+3. Give one real example for each. Stop.
+
+Type | Meaning | Example
+Unit | Tests a single function | Test a add() function
+Integration | Tests modules together | Cart + Payment module
+System | Tests the complete app | Full order from login to delivery
+Acceptance (UAT) | Client checks the app | Customer approves the app
+Black Box | Test without seeing code | Check login with input and output
+White Box | Test with the code | Check every if/else path
+Smoke | Quick check of main features | App opens, login works
+Sanity | Check after a small fix | Re-test the fixed button
+Regression | Old features still work | Test old pages after update
+Performance | Speed and load | 1000 users on sale day
+Security | Protection of data | Try SQL injection on login
+Usability | Easy to use | New user places an order
+
+Flow to Remember
+By Level > By Method > By Purpose > Give Example
+
+
+==================================================
+PRACTICAL 3
+Flipkart Login Test Case
+==================================================
+
+Aim: Write the test case on Flipkart login module.
+
+In simple words: A test case is a small recipe: what to do, what to type, what should happen.
+
+Theory
+- Test case = Test ID + scenario + test data + steps + expected result + status.
+
+Remember: Good test case = Clear steps + Exact input + Expected result
+
+Algorithm
+1. Start. Open the Flipkart login page. Note the module and precondition.
+2. Write the test scenarios (valid, invalid, empty).
+3. Add test data and the expected result for each.
+4. Run each test and fill in the Status. Stop.
+
+Module: Login
+Application: Flipkart (flipkart.com)
+Precondition: Login page is open
+
+ID | Scenario | Test Data | Expected Result | Status
+TC01 | Login with valid mobile and password | Registered mobile, correct password | User logs in, home page opens |
+TC02 | Login with wrong password | Registered mobile, wrong password | Error: incorrect password |
+TC03 | Login with unregistered mobile | Mobile not registered | Message: account not found |
+TC04 | Login with empty fields | Both fields blank | Error: enter mobile / email |
+TC05 | Invalid email format | abc@ (no domain) | Error: enter valid email |
+TC06 | Password is hidden | Type any password | Password shown as dots |
+TC07 | Click Forgot Password | Click link | Password reset page opens |
+TC08 | Login using OTP | Registered mobile, correct OTP | User logs in, home page opens |
+
+Fill the Status column (Pass / Fail) after you run each test on the real website.
+
+Flow to Remember
+Open login page > Write scenarios > Add test data > Expected result > Fill Status
+
+
+==================================================
+PRACTICAL 4
+Defect Life Cycle
+==================================================
+
+Aim: Defect Life Cycle.
+
+In simple words: The life story of a bug, from the day it is found until the day it is closed.
+
+Theory
+- Defect life cycle = the stages of a bug from when it is found until it is closed.
+
+Remember: New - Assigned - Open - Fixed - Retest - Verified - Closed
+
+Algorithm
+1. Start. Tester finds a bug and reports it: New.
+2. Lead assigns it to a developer: Assigned, then Open.
+3. Developer fixes it: Fixed.
+4. Tester retests it: Retest.
+5. If fixed: Verified, then Closed. If not: Reopened. Stop.
+
+Diagram
+New > Assigned > Open > Fixed > Retest > Verified > Closed
+From Open: Rejected / Duplicate / Deferred (not a bug / already reported / fix later)
+From Retest: Reopened (back to Open) (bug is still there after retest)
+
+State | Meaning
+New | Tester reports a new bug
+Assigned | Bug given to a developer
+Open | Developer starts working on it
+Fixed | Developer has fixed it
+Retest | Tester tests it again
+Verified / Closed | Fix works, bug is closed
+Reopened | Bug is still there, goes back to Open
+Rejected / Duplicate / Deferred | Not a bug / already reported / fix later
+
+Flow to Remember
+New > Assigned > Open > Fixed > Retest > Closed
+
+
+==================================================
+PRACTICAL 5
+Software Defect Classification
+==================================================
+
+Aim: To classify software defects based on severity and priority.
+
+In simple words: Severity = how big the damage is. Priority = how fast we must fix it.
+
+Theory
+- Severity = how badly the bug hurts the system (decided by tester).
+- Priority = how soon the bug must be fixed (decided by manager / business).
+
+Remember: Severity = Impact | Priority = Urgency
+
+Algorithm
+1. Start. Take a bug.
+2. Check its impact on the system: severity.
+3. Check how urgently it must be fixed: priority.
+4. Write the bug in the table with both values. Stop.
+
+Severity
+Level | Meaning | Example
+Critical | System crash or data loss | App crashes on payment
+High | Main feature fails | Cannot add item to cart
+Medium | Feature works partly | Filter shows wrong results
+Low | Small or visual issue | Spelling mistake in footer
+
+Priority
+Level | Meaning
+P1 (High) | Fix immediately
+P2 (Medium) | Fix in the next release
+P3 (Low) | Fix when time is available
+
+Combinations
+Severity | Priority | Example
+High | High | Payment fails on the website
+High | Low | Crash in a rarely used page
+Low | High | Company name misspelt on home page
+Low | Low | Small colour difference in a button
+
+Flow to Remember
+Find bug > Check severity > Check priority > Write in table
+
+
+==================================================
+PRACTICAL 6
+Types of Automation Testing
+==================================================
+
+Aim: Types of automation testing with examples.
+
+In simple words: A robot (tool) does the testing instead of a human, again and again.
+
+Theory
+- Automation testing = running tests using tools or scripts instead of by hand. Fast and repeatable.
+
+Remember: Automation = Tool + Script + Repeat
+
+Algorithm
+1. Start. List the types of automation testing.
+2. Write the use of each type.
+3. Give an example and a tool for each. Stop.
+
+Type | Use | Example / Tool
+Unit testing | Test one function | JUnit, TestNG
+Integration testing | Test modules together | TestNG, Postman
+Smoke testing | Quick check of main features | Selenium script
+Regression testing | Old features still work | Selenium, TestNG
+Functional / UI testing | Test screens and buttons | Selenium WebDriver
+API testing | Test web services | Postman, REST Assured
+Performance testing | Load and speed | JMeter
+Acceptance (BDD) | Test in plain English | Cucumber
+Mobile testing | Test mobile apps | Appium
+
+Flow to Remember
+Pick type > Write its use > Add tool > Give example
+
+
+==================================================
+BEFORE PRACTICAL 7
+Eclipse + Selenium Setup (do once)
+==================================================
+
+Steps
+1. Install JDK (Java 11 or newer), Eclipse IDE and Google Chrome.
+2. Eclipse: File > New > Java Project.
+3. Download Selenium Java (4.6 or newer) from selenium.dev/downloads and extract it.
+4. Right-click project > Build Path > Configure Build Path > Libraries > Classpath > Add External JARs. Select the main jar and all jars in the lib folder.
+5. Selenium 4.6+ downloads the Chrome driver by itself. No chromedriver setup needed.
+6. Create a class, paste the code, then Right-click > Run As > Java Application.
+7. The Eclipse console may show extra ChromeDriver log lines. This is normal; the line your program prints is the output.
+8. The codes leave the browser open so you can see the result. Add driver.quit(); as the last line to close it.
+9. For Practical 13: Help > Eclipse Marketplace > install TestNG. Run As > TestNG Test.
+
+Imports used in the codes
+WebDriver, By, WebElement, Keys: import org.openqa.selenium.*;
+ChromeDriver: import org.openqa.selenium.chrome.ChromeDriver;
+Actions: import org.openqa.selenium.interactions.Actions;
+Select: import org.openqa.selenium.support.ui.Select;
+Assert (TestNG): import org.testng.Assert;
+
+
+==================================================
+PRACTICAL 7
+Launching OrangeHRM Using Selenium
+==================================================
+
+Aim: Launching OrangeHRM with Selenium WebDriver in Eclipse IDE.
+
+In simple words: Selenium is a robot that opens and controls a real browser using Java code.
+
+Theory
+- Selenium WebDriver controls a real browser using Java code.
+- new ChromeDriver() opens Chrome. get(url) opens a website. getTitle() gives the page title.
+- quit() closes the browser. Add it as the last line if you want it closed.
+
+Remember: ChromeDriver -> get(url) -> getTitle()
+
+Algorithm
+1. Start. Create a Java project in Eclipse and add the Selenium jars.
+2. Create a ChromeDriver object.
+3. Open the OrangeHRM URL using get().
+4. Print the page title. Stop.
+
+Code (Java)
+
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class Launch {
+    public static void main(String[] args) {
+        ChromeDriver driver = new ChromeDriver();
+        driver.get("https://opensource-demo.orangehrmlive.com/");
+        System.out.println("Title: " + driver.getTitle());
+    }
+}
+
+Output (when run)
+Title: OrangeHRM
+
+Flow to Remember
+new ChromeDriver() > get(url) > getTitle()
+
+
+==================================================
+PRACTICAL 8
+Automating OrangeHRM Login Page
+==================================================
+
+Aim: Automating OrangeHRM login page by using Selenium locators and WebDriver method.
+
+In simple words: The robot opens OrangeHRM, types the username and password, and clicks Login.
+
+Theory
+- Locator = a way to find an element on the page: id, name, xpath, cssSelector, tagName.
+- findElement(By...) finds the element. sendKeys() types. click() clicks.
+- Thread.sleep(3000) waits 3 seconds so the page can load.
+
+Remember: Find (locator) -> Act (sendKeys / click) -> Check (getText)
+
+Algorithm
+1. Start. Create ChromeDriver and open the OrangeHRM URL.
+2. Wait 3 seconds for the page to load.
+3. Find username and password by name and type the values.
+4. Click the Login button using XPath.
+5. Wait 3 seconds and print the current URL (it shows dashboard). Stop.
+
+Code (Java)
+
+import org.openqa.selenium.*;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class Login {
+    public static void main(String[] args) throws Exception {
+        ChromeDriver driver = new ChromeDriver();
+        driver.get("https://opensource-demo.orangehrmlive.com/");
+        Thread.sleep(3000);
+        driver.findElement(By.name("username")).sendKeys("Admin");
+        driver.findElement(By.name("password")).sendKeys("admin123");
+        driver.findElement(By.xpath("//button[@type='submit']")).click();
+        Thread.sleep(3000);
+        System.out.println(driver.getCurrentUrl());
+    }
+}
+
+Output (when run)
+https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index
+
+Note: Login is Admin / admin123 (public demo site).
+
+Flow to Remember
+Open site > Wait > Type user, pass > Click Login > Print URL
+
+
+==================================================
+PRACTICAL 9
+Automating Web Elements
+==================================================
+
+Aim: Automating interaction with web elements like dropdown, radio button and checkboxes using Selenium WebDriver in Java.
+
+In simple words: The robot clicks a radio button, ticks a checkbox and picks an item from a dropdown.
+
+Theory
+- Radio button / Checkbox: use click(). Check with isSelected().
+- Dropdown: wrap it in the Select class, then selectByVisibleText() or selectByIndex().
+
+Remember: Radio / Checkbox = click() | Dropdown = Select class
+
+Algorithm
+1. Start. Open the practice web page.
+2. Find the radio button and the checkbox by id and click both.
+3. Create a Select object for the dropdown.
+4. Choose Canada using selectByVisibleText().
+5. Print the selected option. Stop.
+
+Code (Java)
+
+import org.openqa.selenium.*;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.Select;
+
+public class Elements {
+    public static void main(String[] args) {
+        ChromeDriver driver = new ChromeDriver();
+        driver.get("https://testautomationpractice.blogspot.com/");
+        driver.findElement(By.id("male")).click();
+        driver.findElement(By.id("monday")).click();
+        Select dd = new Select(driver.findElement(By.id("country")));
+        dd.selectByVisibleText("Canada");
+        System.out.println(dd.getFirstSelectedOption().getText());
+    }
+}
+
+Output (when run)
+Canada
+
+Note: The radio button and checkbox are visible as ticked in the browser. Check ids with F12.
+
+Flow to Remember
+Open page > Click radio > Click checkbox > Select dropdown > Print option
+
+
+==================================================
+PRACTICAL 10
+Mouse Hover Action
+==================================================
+
+Aim: To demonstrate the use of the Selenium Actions class to perform mouse hover action on the Flipkart website.
+
+In simple words: Hover = keep the mouse on a menu without clicking. The sub-menu appears.
+
+Theory
+- Actions class performs advanced mouse and keyboard actions.
+- moveToElement(element) moves the mouse pointer over the element (hover).
+- Always end the chain with .perform(), or nothing happens.
+
+Remember: Actions + moveToElement + perform() = Mouse Hover
+
+Algorithm
+1. Start. Open Flipkart and press ESC to close the login pop-up.
+2. Find the Fashion menu using XPath.
+3. Create an Actions object.
+4. Move the mouse to the menu using moveToElement() and perform().
+5. Print the menu name. Stop.
+
+Code (Java)
+
+import org.openqa.selenium.*;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.interactions.Actions;
+
+public class Hover {
+    public static void main(String[] args) {
+        ChromeDriver driver = new ChromeDriver();
+        driver.get("https://www.flipkart.com/");
+        driver.findElement(By.tagName("body")).sendKeys(Keys.ESCAPE);
+        var menu = driver.findElement(By.xpath("//*[text()='Fashion']"));
+        new Actions(driver).moveToElement(menu).perform();
+        System.out.println(menu.getText());
+    }
+}
+
+Output (when run)
+Fashion
+
+Note: If the XPath fails, inspect the menu with F12.
+
+Flow to Remember
+Open site > Press ESC > Find menu > moveToElement > perform()
+
+
+==================================================
+PRACTICAL 11
+Automating Keyboard Actions
+==================================================
+
+Aim: To demonstrate how to automate keyboard actions such as sending, copying, pasting text using Selenium WebDriver Actions class to build robust test scripts.
+
+In simple words: The robot presses keyboard keys for us: type, select all, copy and paste.
+
+Theory
+- sendKeys() types text into a field.
+- keyDown(Keys.CONTROL) holds the key; keyUp() releases it.
+- Ctrl + A = select all, Ctrl + C = copy, Ctrl + V = paste.
+
+Remember: keyDown(CONTROL) + sendKeys(a / c / v) + keyUp(CONTROL)
+
+Algorithm
+1. Start. Open the page and find two text boxes.
+2. Type Hello in the first box using sendKeys().
+3. Press Ctrl+A and Ctrl+C using the Actions class.
+4. Click the second box and press Ctrl+V.
+5. Print the value of the second box. Stop.
+
+Code (Java)
+
+import org.openqa.selenium.*;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.interactions.Actions;
+
+public class Keyboard {
+    public static void main(String[] args) {
+        ChromeDriver driver = new ChromeDriver();
+        driver.get("https://testautomationpractice.blogspot.com/");
+        driver.findElement(By.id("name")).sendKeys("Hello");
+        Actions act = new Actions(driver);
+        act.keyDown(Keys.CONTROL).sendKeys("a").sendKeys("c")
+           .keyUp(Keys.CONTROL).perform();
+        WebElement box = driver.findElement(By.id("email"));
+        box.click();
+        act.keyDown(Keys.CONTROL).sendKeys("v")
+           .keyUp(Keys.CONTROL).perform();
+        System.out.println(box.getAttribute("value"));
+    }
+}
+
+Output (when run)
+Hello
+
+Note: On Mac use Keys.COMMAND instead of Keys.CONTROL.
+
+Flow to Remember
+Type text > Ctrl + A > Ctrl + C > Click box 2 > Ctrl + V
+
+
+==================================================
+PRACTICAL 12
+Drag-and-Drop Functionality
+==================================================
+
+Aim: To automate the drag-and-drop functionality on a web page using Selenium WebDriver Actions class.
+
+In simple words: The robot picks up one item with the mouse and drops it into a box.
+
+Theory
+- dragAndDrop(source, target) picks up the source element and drops it on the target.
+- Some pages keep the elements inside an iframe. Switch first: switchTo().frame(0).
+- Finish with .perform().
+
+Remember: dragAndDrop(source, target).perform()
+
+Algorithm
+1. Start. Open the jQuery UI droppable demo page.
+2. Switch into the frame using switchTo().frame(0).
+3. Find the source (draggable) and target (droppable).
+4. Drag the source and drop it on the target with Actions.
+5. Print the target text. Stop.
+
+Code (Java)
+
+import org.openqa.selenium.*;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.interactions.Actions;
+
+public class DragDrop {
+    public static void main(String[] args) {
+        ChromeDriver driver = new ChromeDriver();
+        driver.get("https://jqueryui.com/droppable/");
+        driver.switchTo().frame(0);
+        WebElement src = driver.findElement(By.id("draggable"));
+        WebElement dst = driver.findElement(By.id("droppable"));
+        new Actions(driver).dragAndDrop(src, dst).perform();
+        System.out.println(dst.getText());
+    }
+}
+
+Output (when run)
+Dropped!
+
+Flow to Remember
+Open page > Switch frame > Find source, target > dragAndDrop > perform()
+
+
+==================================================
+PRACTICAL 13
+TestNG Overview
+==================================================
+
+Aim: TestNG Overview.
+
+In simple words: TestNG is a test manager for Java: it runs tests in order and shows a report.
+
+Theory
+- TestNG = testing framework for Java (Test Next Generation). Used with Selenium to organise tests.
+- @Test marks a test. @BeforeMethod / @AfterMethod run before / after every test. Assert checks the result.
+- Features: grouping, priority, parallel run, HTML reports, testng.xml.
+
+Remember: Before > Test > After (BeforeMethod, Test, AfterMethod)
+
+Algorithm
+1. Start. Install TestNG in Eclipse (Help > Eclipse Marketplace).
+2. Create a class and add @BeforeMethod, @Test, @AfterMethod.
+3. Use Assert to check the expected result.
+4. Right-click > Run As > TestNG Test.
+5. View the result and report. Stop.
+
+Code (Java)
+
+import org.testng.Assert;
+import org.testng.annotations.*;
+
+public class DemoTest {
+    @BeforeMethod
+    public void open() { System.out.println("Open browser"); }
+
+    @Test
+    public void addTest() { Assert.assertEquals(2 + 3, 5); }
+
+    @AfterMethod
+    public void close() { System.out.println("Close browser"); }
+}
+
+Output (when run)
+Open browser
+Close browser
+PASSED: addTest
+Default test
+Tests run: 1, Failures: 0, Skips: 0
+
+Flow to Remember
+@BeforeMethod > @Test > Assert > @AfterMethod > Report

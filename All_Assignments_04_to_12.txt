@@ -1,0 +1,623 @@
+==============================================================
+ASSIGNMENT No. 04
+==============================================================
+
+Defect Life Cycle
+
+The Defect Life Cycle, also known as the Bug Life Cycle, outlines the journey of a defect from its detection to its resolution. This structured process ensures efficient communication and coordination between development and testing teams, ultimately leading to higher quality software. While the specific states and procedures may vary across organizations and projects, the core objective remains the same: to effectively track and resolve issues.
+
+Objectives of the Defect Life Cycle
+
+The primary goals of implementing a defect life cycle are:
+- Streamlined Communication: To clearly convey the current status of a defect to all stakeholders.
+- Efficient Resolution: To facilitate a systematic approach to fixing bugs, reducing time and resources spent.
+- Improved Software Quality: To ensure that software meets functional and quality standards before release, leading to enhanced customer satisfaction and reduced costs.
+
+[Diagram: New -> Assigned -> Open -> Fixed -> Pending Retest -> Retest -> Verified -> Closed.
+ From Open: Duplicate, Rejected, Deferred, Not A Bug.
+ From Retest: Reopened -> back to Assigned.]
+
+The Defect Life Cycle Process: Core States
+
+The following are the fundamental states a defect typically transitions through:
+
+1. New
+- Description: When a tester identifies a new defect, it is initially in the 'New' state. The tester creates a detailed defect report with steps to reproduce the issue.
+- Example: You discover that the search results page on an e-commerce website is blank after searching for a product. You log this as a "New" defect.
+
+2. Assigned
+- Description: Once a "New" defect is reviewed and approved, it is 'Assigned' to a developer for investigation and resolution.
+- Example: The development team reviews your defect report and assigns it to a specific developer.
+
+3. Open
+- Description: The defect enters the 'Open' state when the assigned developer begins actively working on fixing the bug. If the developer deems the defect inappropriate (e.g., not a real bug or deferred), it may transition to 'Rejected' or 'Deferred'.
+- Example: The developer starts investigating the blank search results page and identifies a backend coding issue.
+
+4. Fixed
+- Description: After the developer implements the necessary code changes to resolve the defect, its status is updated to 'Fixed'.
+- Example: The developer corrects the faulty backend code for the search functionality and marks the defect as "Fixed."
+
+5. Pending Retest
+- Description: The defect transitions to 'Pending Retest' when the developer has fixed the bug and the updated code is ready for the testing team to re-verify the fix.
+- Example: The developer submits the corrected code, and the defect is now awaiting retesting by the QA team.
+
+6. Retest
+- Description: At this stage, the tester re-tests the functionality to confirm that the defect has been successfully resolved by the developer. The status is marked as 'Retest'.
+- Example: As the tester, you receive the updated code and re-run the search functionality tests.
+
+7. Reopen
+- Description: If, during 'Retest', the tester finds that the bug still persists despite the developer's fix, the defect is 'Reopened'. It then goes back to the 'Open' state for further investigation and re-fixing by the developer.
+- Example: If, after retesting, the search results page was still blank, you would "Reopen" the defect.
+
+8. Verified
+- Description: If the retest confirms that the defect is no longer present and the functionality works as expected, the defect is marked as 'Verified'.
+- Example: You confirm that the search results page now correctly displays products, so you mark the defect as "Verified."
+
+9. Closed
+- Description: This is the final state. Once a defect is 'Verified' by the tester, indicating it has been fully resolved and no longer persists, it is marked as 'Closed'.
+- Example: After confirming the search bug is completely resolved, you "Close" the defect.
+
+Additional Defect States
+
+Beyond the core states, several other states can be part of the defect life cycle, providing more granular tracking and resolution options:
+
+- Rejected: The developer may 'Reject' a defect if it's not considered a genuine issue. Common reasons for rejection include:
+    o Duplicate: The defect has already been reported.
+    o Not a Defect: The reported behavior is intended functionality, not a bug.
+    o Non-Reproducible: The developer cannot reproduce the defect based on the provided steps.
+- Deferred: If a defect is not a high priority and can be fixed in a future release or update, the developer may mark it as 'Deferred'. This temporarily terminates its current life cycle.
+- Can't be Fixed: The developer marks a defect as 'Can't be Fixed' if resolution is not possible due to technical limitations, excessive cost, or lack of necessary skills.
+- Need More Information: If the defect report provided by the tester is unclear or lacks sufficient detail for the developer to reproduce the issue, the defect status can be set to 'Need More Information'. The developer waits for the tester to provide additional details before proceeding.
+
+
+==============================================================
+ASSIGNMENT No. 05
+==============================================================
+
+Aim: To classify software defects based on severity and priority.
+
+> Introduction
+Severity and priority are essential concepts in software testing. They help determine the technical impact (severity) and business urgency (priority) of defects. Real-world companies like Flipkart and Amazon rely on this classification to deliver smooth user experiences.
+
+> Severity
+Severity refers to how badly a defect affects the system. A high-severity bug causes critical failure. For example, if Flipkart's payment page crashes, it's a critical severity issue. If Amazon's coupon feature doesn't apply the discount, it's major severity. Minor layout issues on Flipkart or a spelling mistake in Amazon's product description would be low severity.
+
+> Priority
+Priority means how quickly a defect should be fixed. A high-priority bug affects business operations, such as login failure on Flipkart during a sale. Medium priority could be a non-working product comparison tool. Low priority might be a slow "Back to Top" button on Amazon's mobile site.
+
+> Key Differences
+Severity is assigned based on technical damage (by testers), while priority is based on business need (by product teams). For instance, a bug causing order failures on Flipkart is both high severity and high priority. A spelling error might be low severity but high priority during a big marketing campaign.
+
+1. High Severity - High Priority
+Meaning: A serious bug that must be fixed immediately.
+Example:
+- Flipkart: Users cannot place an order due to checkout failure.
+- Amazon: Login page not working during a sale.
+-> System is breaking + needs urgent fix.
+
+2. High Severity - Low Priority
+Meaning: A serious issue, but it can wait for a fix.
+Example:
+- Amazon: Admin panel crashes when viewing old records.
+- Flipkart: Data export to Excel crashes but rarely used by staff.
+-> Big technical issue + not urgent for business now.
+
+3. Low Severity - High Priority
+Meaning: Small bug, but important to fix quickly.
+Example:
+- Flipkart: Spelling error in a festival offer banner.
+- Amazon: Product image looks bad during Prime Day.
+-> Minor issue + needs quick fix due to business impact.
+
+4. Low Severity - Low Priority
+Meaning: Small issue, not urgent.
+Example:
+- Flipkart: Text slightly misaligned on one browser.
+- Amazon: Footer icons load slowly on desktop.
+-> Cosmetic issue + can fix later.
+
+
+==============================================================
+ASSIGNMENT No. 06
+==============================================================
+
+Aim: Types of Automation Testing Tools with examples
+
+Introduction to Automation Testing
+
+What is Automation Testing?
+Automation testing is the practice of using software tools to execute tests, compare results, and generate reports. It replaces manual, repetitive testing with automated scripts.
+
+Why Automate?
+- Efficiency: Automated tests run faster and can be executed at any time, providing rapid feedback.
+- Reliability: Eliminates human error, ensuring consistent and accurate test execution.
+- Coverage: Allows for broader and deeper testing, including complex scenarios and performance tests.
+- Reusability: Test scripts can be reused across different software versions and environments.
+- Long-Term Savings: Reduces manual effort and costs over the project lifecycle.
+
+The Automation Process
+1. Select Tools: Choose the right automation tool for the application (web, mobile, API).
+2. Define Scope: Identify which tests to automate (e.g., repetitive regression tests, critical business flows).
+3. Setup Environment: Prepare the testing environment (application, database, dependencies).
+4. Develop Scripts: Write the automated test scripts.
+5. Execute Tests: Run the scripts, often as part of a Continuous Integration/Continuous Deployment (CI/CD) pipeline.
+6. Analyze & Report: Review results, report bugs, and generate test reports.
+7. Maintain: Update test scripts as the application evolves to keep them relevant.
+
+Types of Automation Testing Tools
+Tools are categorized by the type of application they test and the kind of testing they perform.
+
+A. Web Application Testing Tools
+These tools simulate user interaction with websites and web applications.
+
+- Selenium
+    Description: An open-source, industry-standard framework for automating web browsers.
+    Key Features: Supports multiple languages (Python, Java, etc.) and all major browsers (Chrome, Firefox, Safari). Highly flexible and widely adopted.
+    Example: Automating a checkout process on an e-commerce website to ensure it works on different browsers.
+
+- Cypress
+    Description: A modern, JavaScript-based testing framework designed for end-to-end web testing.
+    Key Features: Runs directly in the browser, offering fast execution, easy debugging, and automatic waiting.
+    Example: Testing a complex Single-Page Application (SPA) to verify that all components and user interactions function correctly.
+
+- Playwright
+    Description: An open-source framework from Microsoft for reliable end-to-end testing across modern browsers.
+    Key Features: Supports multiple languages, auto-waits, and can run tests in parallel. Excellent for cross-browser and mobile web emulation.
+    Example: Verifying that a website's UI is responsive and renders correctly on different screen sizes and browsers.
+
+B. Mobile Application Testing Tools
+These tools are designed for automating tests on native, hybrid, and web applications on mobile devices.
+
+- Appium
+    Description: An open-source, cross-platform tool for automating tests on both iOS and Android.
+    Key Features: Supports native, hybrid, and mobile web apps. Tests can be written in various languages and run on real devices or simulators.
+    Example: Automating a banking app's login and transaction flow on both an Android and an iPhone.
+
+- Espresso
+    Description: Google's native testing framework for Android applications. Requires access to the app's source code.
+    Key Features: Very fast and reliable because it runs within the application's process. Ideal for unit and UI testing on Android.
+    Example: A developer writing tests to ensure a new feature works as expected within an Android app's specific functionality.
+
+- XCUITest
+    Description: Apple's native UI testing framework for iOS applications, integrated with Xcode.
+    Key Features: The standard for testing native iOS apps. Fast, reliable, and uses Swift or Objective-C.
+    Example: Automating the UI flow of an iOS app to check that all buttons and screens are working properly after an update.
+
+C. API Testing Tools
+These tools test the backend of an application by sending requests to its APIs and validating the responses.
+
+- Postman
+    Description: A popular tool for API development and testing with a user-friendly GUI.
+    Key Features: Allows for easy creation and organization of API requests, with scripting capabilities to automate tests and workflows.
+    Example: Creating a collection of automated tests to verify that a REST API's endpoints return the correct data and status codes.
+
+- REST Assured
+    Description: A Java library designed to simplify the testing of REST APIs.
+    Key Features: Provides a simple and fluent API for writing readable and maintainable API tests.
+    Example: A developer writing tests in Java to confirm a new API endpoint correctly creates a user and handles authentication.
+
+D. Performance Testing Tools
+These tools measure the speed, scalability, and stability of an application under various loads.
+
+- JMeter
+    Description: An open-source tool for load and performance testing.
+    Key Features: Supports various protocols (HTTP, FTP, etc.) and can simulate a large number of concurrent users to test an application's behavior under stress.
+    Example: Simulating 5,000 users accessing a website simultaneously to identify performance bottlenecks and measure response times.
+
+- LoadRunner
+    Description: An enterprise-grade, commercial performance testing tool from Micro Focus.
+    Key Features: Offers powerful features for large-scale load simulations, comprehensive performance analysis, and detailed reporting.
+    Example: A large corporation using LoadRunner to test its e-commerce platform's performance during a holiday sale event.
+
+
+==============================================================
+ASSIGNMENT No. 07
+==============================================================
+
+Aim: Launching OrangeHRM with Selenium WebDriver in Eclipse
+
+Theory:
+
+1. Introduction
+Selenium WebDriver is a powerful web automation framework that lets testers execute test scripts across different browsers (Chrome, Firefox, Edge, etc.). Unlike older Selenium versions, WebDriver interacts directly with the browser, without the need for intermediary APIs, making it faster and more reliable.
+
+OrangeHRM is an open-source Human Resource Management system widely used by testing professionals for automation practice. It has modules for login, employee management, leave requests, etc., making it a good candidate for UI automation.
+
+2. Key Selenium Classes
+- WebDriver: Interface to control the browser (e.g., ChromeDriver, FirefoxDriver).
+- By: Used for locating elements (e.g., By.id, By.name, By.xpath).
+- WebElement: Represents an element on a web page (buttons, inputs, links, etc.) and allows interaction (click, sendKeys, getText, etc.).
+
+3. Prerequisites
+Before starting, ensure you have:
+1. Java Development Kit (JDK) installed.
+2. Eclipse IDE installed.
+3. Selenium WebDriver JAR files added to your project's Build Path.
+4. Chrome Browser and ChromeDriver (matching your Chrome version).
+5. Internet connection to access OrangeHRM demo site.
+
+4. Project Setup in Eclipse
+1. Open Eclipse -> Create a Java Project.
+2. Name it, e.g., OrangeHRM_Automation.
+3. Create a Package: automation.orangehrm.
+4. Create a Class: LaunchOrangeHRM.
+5. Download ChromeDriver from: https://chromedriver.chromium.org/
+6. Add Selenium JARs to your project:
+   Right-click Project -> Properties -> Java Build Path -> Add External JARs -> Select Selenium JAR files.
+
+Input:
+
+package automation.orangehrm;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class LaunchOrangeHRM {
+    public static void main(String[] args) {
+
+        // Step 1: Set ChromeDriver path
+        System.setProperty("webdriver.chrome.driver", "C:\\path\\to\\chromedriver.exe");
+
+        // Step 2: Create WebDriver instance
+        WebDriver driver = new ChromeDriver();
+
+        // Step 3: Maximize browser window
+        driver.manage().window().maximize();
+
+        // Step 4: Launch OrangeHRM URL
+        driver.get("https://opensource-demo.orangehrmlive.com/");
+
+        // Step 5: Print page title in console
+        System.out.println("Page Title: " + driver.getTitle());
+
+        // Optional: Close browser
+        // driver.quit();
+    }
+}
+
+Output: (Add SS of screen)
+
+
+==============================================================
+ASSIGNMENT No. 08
+==============================================================
+
+Aim: Automating OrangeHRM Login Page by using Selenium Locators and WebDriver Methods.
+
+Selenium Automation Script:
+
+package Selenium_Automation;
+
+import java.time.Duration;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class Selenium_FirstClass {
+    public static void main(String[] args) {
+
+        // Launch the webdriver and create the object for chrome driver
+        WebDriver driver = new ChromeDriver();
+
+        // Launch the URL
+        driver.get("https://opensourcedemo.orangehrmlive.com/web/index.php/auth/login");
+
+        // maximize the webpage
+        driver.manage().window().maximize();
+
+        // give time to find loactor
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(6));
+
+        // Send the value in username field
+        driver.findElement(By.xpath("//input[@name=\"username\"]")).sendKeys("Admin");
+
+        // Send the value in password field
+        driver.findElement(By.xpath("//input[@name=\"password\"]")).sendKeys("admin123");
+
+        // click on login button
+        driver.findElement(By.xpath("//button[text()=' Login ']")).click();
+
+        //print success message in console
+        System.out.println("Script run successfully...");
+    }
+}
+
+Output:
+
+Screen 1: Sending Values in Username & Password Field and clicking on "Login" button to redirect next page.
+[Screenshot: OrangeHRM login page with Username "Admin" and password filled in]
+
+Screen 2: After clicking on "Login" button, redirecting to this dashboard.
+[Screenshot: OrangeHRM dashboard]
+
+
+==============================================================
+ASSIGNMENT No. 09
+==============================================================
+
+Aim: Automating interactions with web elements like dropdowns, radio buttons, and checkboxes using Selenium WebDriver in Java.
+
+Selenium Automation Script:
+
+package firstName_lastName;
+
+import java.time.Duration;
+import java.util.List;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.Select;
+
+public class HandlingDropdown_RadioButton_CheckBox {
+    public static void main(String[] args) throws InterruptedException {
+
+        WebDriver driver = new ChromeDriver();
+        // Initializes a new instance of the ChromeDriver, which is used to control the Chrome browser.
+
+        driver.get("https://testautomationpractice.blogspot.com/");
+        // Opens the specified URL in the browser.
+
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
+        // Sets an implicit wait of 5 seconds. This tells the driver to wait for up to 5 seconds for an element to be found before throwing an exception.
+
+        WebElement dropdown = driver.findElement(By.xpath("//select[@id=\"country\"]"));
+        // Locates the dropdown element using its XPath.
+
+        Select obj1 = new Select(dropdown);
+        // Creates a Select object, which provides methods specifically for interacting with dropdown menus.
+
+        obj1.selectByValue("brazil");
+        // Selects the dropdown option with the value attribute "brazil".
+        //obj1.selectByIndex(2);
+        //obj1.selectByVisibleText("Brazil");
+
+        List<WebElement> options = obj1.getOptions();
+        // Retrieves all the options within the dropdown and stores them in a List of WebElements.
+
+        for (WebElement option : options) {
+            System.out.println(option.getText());
+            // Iterates through the list and prints the text of each option to the console.
+        }
+
+        WebElement radioButton1 = driver.findElement(By.xpath("(//input[@name='gender'])[1]"));
+        // Locates the first radio button using its XPath. The [1] specifies the first element that matches the preceding part of the XPath.
+
+        WebElement radioButton2 = driver.findElement(By.xpath("(//input[@name='gender'])[2]"));
+
+        radioButton1.click();
+        // Clicks the first radio button.
+
+        if (radioButton1.isSelected()) {
+            System.out.println("First radio button is selected.");
+            // Checks if the radio button is selected and prints a message if it is.
+        }
+
+        Thread.sleep(2000);
+        // Pauses the execution for 2 seconds. This is often used to observe the automation in action, but is not recommended in production code as it makes tests fragile.
+
+        radioButton2.click();
+        if (radioButton2.isSelected()) {
+            System.out.println("Second radio button is selected.");
+            // Checks if the radio button is selected and prints a message if it is.
+        }
+
+        Thread.sleep(2000);
+
+        WebElement checkbox1 = driver.findElement(By.xpath("//input[@id='sunday']"));
+        // Locates the first checkbox.
+
+        WebElement checkbox2 = driver.findElement(By.xpath("//input[@id='monday']"));
+
+        checkbox1.click();
+        // Clicks the first checkbox, which selects it.
+
+        if (checkbox1.isSelected()) {
+            System.out.println("First checkbox is selected.");
+            // Checks if the checkbox is selected and prints a message.
+        }
+
+        Thread.sleep(4000);
+        checkbox1.click();
+        // Deselect....Clicks the checkbox again to deselect it.
+
+        Thread.sleep(4000);
+        checkbox1.click();
+        // Select.....Clicks it a third time to select it again.
+
+        Thread.sleep(4000);
+        checkbox2.click();
+        // Select both........Clicks the second checkbox to select it as well.
+
+        if (checkbox1.isSelected() && checkbox2.isSelected()) {
+            System.out.println("Both checkboxes are selected.");
+            // Checks if both checkboxes are selected and prints a confirmation message.
+        }
+    }
+}
+
+Output:
+
+1. Console Output:
+Germany
+France
+Australia
+Japan
+China
+Brazil
+India
+First radio button is selected.
+Second radio button is selected.
+First checkbox is selected.
+Both checkboxes are selected.
+
+2. Output Screen of Browser: Selecting radio button, checking two checkboxes named as 'sunday' & 'monday' and also selecting country 'Brazil' from dropdown list, all these things highlighted with red box.
+[Screenshot: Gender = Female, Days = Sunday & Monday checked, Country = Brazil]
+
+
+==============================================================
+ASSIGNMENT No. 10
+==============================================================
+
+Aim: To demonstrate the use of the Selenium Actions class to perform mouse hover actions on the Flipkart website.
+
+Selenium Automation Script:
+
+package firstName_lastName;
+
+import java.time.Duration;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.interactions.Actions;
+
+public class MouseHoverAction {
+    public static void main(String[] args) throws InterruptedException {
+
+        // 1. Setup the WebDriver to use ChromeDriver
+        WebDriver driver = new ChromeDriver();
+
+        // 2. Maximize the browser window for better visibility of elements
+        driver.manage().window().maximize();
+
+        // 3. Navigate to the Flipkart homepage
+        driver.get("https://www.flipkart.com/");
+
+        // 4. Set an implicit wait to handle element loading
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+
+        // 5. Create an instance of the Actions class, passing the WebDriver object
+        // This object is used to build a chain of complex user interactions.
+        Actions actions = new Actions(driver);
+
+        // 6. Find the 'Electronics' menu element using a relative XPath
+        WebElement electronicsMenu = driver.findElement(By.xpath("//span[text()='Electronics']"));
+
+        // 7. Perform a mouse hover action on the 'Electronics' menu
+        // We use moveToElement() to move the mouse cursor to the center of the element.
+        // The .perform() method is crucial as it executes the entire chain of actions.
+        actions.moveToElement(electronicsMenu).perform();
+
+        // A short Thread.sleep is used here to visually demonstrate the hover action
+        Thread.sleep(2000);
+
+        // 8. Close the browser after all actions are completed
+        driver.quit();
+    }
+}
+
+OUTPUT:
+Performing Mouse Hover action on "Electronics" element and opening dropdown list as a result.
+[Screenshot: Flipkart homepage with the Electronics dropdown menu open]
+
+
+==============================================================
+ASSIGNMENT No. 11
+==============================================================
+
+Aim: To demonstrate how to automate keyboard actions, such as selecting, copying, and pasting text, using the Selenium WebDriver Actions class to build robust test scripts.
+
+Selenium Automation Script:
+
+package firstName_lastName;
+
+import java.time.Duration;
+import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.interactions.Actions;
+
+public class Copy_n_Paste {
+    public static void main(String[] args) throws InterruptedException {
+
+        // Set up driver properties
+        WebDriver driver = new ChromeDriver();
+
+        // Navigate to the specified URL.
+        driver.get("https://testautomationpractice.blogspot.com/");
+
+        // Maximize the browser window for a better view and to ensure elements are visible.
+        driver.manage().window().maximize();
+
+        // Set an implicit wait to handle element loading
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
+
+        // Initialize Actions class. This class is used to perform advanced user interactions like keyboard and mouse actions.
+        Actions act = new Actions(driver);
+
+        // Find the name input field by its ID and wait for it to be visible on the page and Enter the text "Gayatri" into the name field.
+        driver.findElement(By.xpath("//input[@id=\"name\"]")).sendKeys("Gaytri");
+        Thread.sleep(2000);
+
+        // Perform a series of keyboard actions:
+        // 1. Send the key combination for "Select All" (Ctrl + A).
+        act.keyDown(Keys.ENTER).keyDown(Keys.CONTROL).sendKeys("A").keyUp(Keys.CONTROL).keyUp(Keys.ENTER).perform();
+        Thread.sleep(2000);
+
+        // 2. Send the key combination for "Copy" (Ctrl + C).
+        act.keyDown(Keys.ENTER).keyDown(Keys.CONTROL).sendKeys("A").sendKeys("C").keyUp(Keys.CONTROL).keyUp(Keys.ENTER).perform();
+
+        // Find the email input field by its ID and wait for it to be visible on the page.
+        driver.findElement(By.xpath("//input[@id=\"email\"]")).click();
+        Thread.sleep(2000);
+
+        act.keyDown(Keys.ENTER).keyDown(Keys.CONTROL).sendKeys("V").perform();
+        Thread.sleep(2000);
+
+        driver.quit();
+    }
+}
+
+Output:
+1. Entering keys "Gayatri" in Name input field, then selecting it and copying, and pasting it in Email input field by using selenium.
+[Screenshot: Name and Email fields both showing the same text, highlighted with a red box]
+
+
+==============================================================
+ASSIGNMENT No. 12
+==============================================================
+
+Aim: To automate the drag-and-drop functionality on a web page using Selenium WebDriver's Actions class.
+
+public class DragAndDropExample {
+    public static void main(String[] args) throws InterruptedException {
+
+        // Initialize the ChromeDriver
+        WebDriver driver = new ChromeDriver();
+
+        // Navigate to the specified URL
+        driver.get("https://testautomationpractice.blogspot.com/");
+
+        // Maximize the browser window
+        driver.manage().window().maximize();
+
+        // Set an implicit wait to handle element loading
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
+
+        // Create an instance of the Actions class
+        Actions act = new Actions(driver);
+
+        // Locate the draggable element using its XPath
+        WebElement draggableElement = driver.findElement(By.xpath("//div[@id='draggable']"));
+
+        // Introduce a 4-second delay to observe the action
+        Thread.sleep(4000);
+
+        // Locate the droppable element using its XPath
+        WebElement droppableElement = driver.findElement(By.xpath("//div[@id='droppable']"));
+
+        // Perform the drag-and-drop action from the draggable to the droppable element
+        act.dragAndDrop(draggableElement, droppableElement).build().perform();
+
+        // Introduce a 3-second delay to observe the result
+        Thread.sleep(3000);
+
+        // Close the browser
+        driver.quit();
+    }
+}
+
+Output:
+[Screenshot: Drag and Drop section with the draggable box dropped into the target, highlighted with a red box]
